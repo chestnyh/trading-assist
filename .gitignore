@@ -138,7 +138,7 @@ dist
 .nx/workspace-data
 
 # docker volumes
-docker/
+/docker/
 
 notes.md
 
