@@ -154,3 +154,11 @@ tmp/
 # Prisma generated clients
 libs/models/src/generated/
 libs/models/.prisma/
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+tfplan
+crash.log

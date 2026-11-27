@@ -1,0 +1,36 @@
+{
+  "name": "dev",
+  "adapters": {
+    "provisioner": "terraform",
+    "containerBuilder": "docker",
+    "containerRegistry": "ecr"
+  },
+  "elements": [
+    {
+      "name": "database",
+      "kind": "migration",
+      "command": [
+        "pnpm",
+        "nx",
+        "run",
+        "models:migrations:run"
+      ]
+    },
+    {
+      "name": "auto-trader",
+      "kind": "container-service",
+      "dockerfile": "apps/auto-trader/Dockerfile"
+    },
+    {
+      "name": "log-stream",
+      "kind": "container-service",
+      "dockerfile": "apps/log-stream/Dockerfile"
+    },
+    {
+      "name": "user-control-panel",
+      "kind": "static-site",
+      "project": "user-control-panel",
+      "outputPath": "dist/apps/user-control-panel"
+    }
+  ]
+}

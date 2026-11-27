@@ -1,18 +1,68 @@
 {
-  "extends": ["../../.eslintrc.json"],
-  "ignorePatterns": ["!**/*"],
+  "extends": [
+    "../../.eslintrc.json"
+  ],
+  "ignorePatterns": [
+    "!**/*"
+  ],
   "overrides": [
     {
-      "files": ["*.ts", "*.tsx", "*.js", "*.jsx"],
-      "rules": {"no-console": "off"}
+      "files": [
+        "*.ts",
+        "*.tsx",
+        "*.js",
+        "*.jsx"
+      ],
+      "rules": {
+        "no-console": "off"
+      }
     },
     {
-      "files": ["*.ts", "*.tsx"],
-      "rules": {"no-console": "off"}
+      "files": [
+        "*.ts",
+        "*.tsx"
+      ],
+      "rules": {
+        "no-console": "off"
+      }
     },
     {
-      "files": ["*.js", "*.jsx"],
+      "files": [
+        "*.js",
+        "*.jsx"
+      ],
       "rules": {}
+    },
+    {
+      "files": [
+        "src/core/**/*.ts"
+      ],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "**/adapters/**",
+                  "**/composition-root",
+                  "**/shared/**"
+                ],
+                "message": "core must not depend on adapters or wiring; depend on a port instead."
+              },
+              {
+                "group": [
+                  "@aws-sdk/*",
+                  "child_process",
+                  "node:child_process",
+                  "ssh2-promise"
+                ],
+                "message": "core must stay tool-independent; put this in an adapter."
+              }
+            ]
+          }
+        ]
+      }
     }
   ]
 }

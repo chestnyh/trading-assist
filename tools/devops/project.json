@@ -42,11 +42,53 @@
         }
       }
     },
-     "lint": {
+    "lint": {
       "executor": "nx:run-commands",
       "options": {
         "command": "eslint src",
         "cwd": "tools/devops"
+      }
+    },
+    "provision": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "ts-node -r tsconfig-paths/register --project tools/devops/tsconfig.app.json tools/devops/src/cli/provision.ts",
+        "cwd": "."
+      }
+    },
+    "build-artifacts": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "ts-node -r tsconfig-paths/register --project tools/devops/tsconfig.app.json tools/devops/src/cli/stage.ts build",
+        "cwd": "."
+      }
+    },
+    "release": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "ts-node -r tsconfig-paths/register --project tools/devops/tsconfig.app.json tools/devops/src/cli/stage.ts release",
+        "cwd": "."
+      }
+    },
+    "run": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "ts-node -r tsconfig-paths/register --project tools/devops/tsconfig.app.json tools/devops/src/cli/stage.ts run",
+        "cwd": "."
+      }
+    },
+    "deploy": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "ts-node -r tsconfig-paths/register --project tools/devops/tsconfig.app.json tools/devops/src/cli/stage.ts deploy",
+        "cwd": "."
+      }
+    },
+    "rollback": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "ts-node -r tsconfig-paths/register --project tools/devops/tsconfig.app.json tools/devops/src/cli/stage.ts rollback",
+        "cwd": "."
       }
     },
     "auto-trader:image:deploy": {
